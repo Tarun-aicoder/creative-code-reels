@@ -27,7 +27,7 @@ const MINI_PETAL_PAL = [
  * golden lights at every center — drawn in 2 fast draw calls (1 instanced text + 1 glow points).
  */
 export default function PondFrame({ atlas, uniforms }) {
-  const { textGeo, textMat, lightGeo, lightMat } = useMemo(() => {
+  const { textGeo, textMat, lightGeo, lightMat, sigGeo, sigMat } = useMemo(() => {
     const rnd = rng32(707)
     const ctx = { rnd, picker: new Picker(atlas.entries, rnd), out: [] }
 
@@ -364,13 +364,65 @@ export default function PondFrame({ atlas, uniforms }) {
       `,
     })
 
-    return { textGeo: tg, textMat: tm, lightGeo: lg, lightMat: lm }
+    // ---- 4. One crisp GREEN "Radha Krishna" signature woven flat along the outer edge of the green lotus pad ----
+    const rkEntry = atlas.entries.find((e) => e.text === 'Radha Krishna') || atlas.entries[0]
+    const sigGeo = new THREE.PlaneGeometry(1.38, 1.38 / Math.max(rkEntry.aspect, 0.5))
+    const sigMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uMap: { value: atlas.texture },
+        uAtlasSize: { value: new THREE.Vector2(atlas.canvas.width, atlas.canvas.height) },
+        uRect: { value: new THREE.Vector4(...rkEntry.uv) },
+        uSettle: uniforms.uSettle,
+      },
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      vertexShader: /* glsl */ `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: /* glsl */ `
+        uniform sampler2D uMap;
+        uniform vec2 uAtlasSize;
+        uniform vec4 uRect;
+        uniform float uSettle;
+        varying vec2 vUv;
+        void main() {
+          float vis = smoothstep(0.55, 0.98, uSettle);
+          if (vis < 0.01) discard;
+          vec2 uv = vec2(mix(uRect.x, uRect.z, vUv.x), mix(uRect.y, uRect.w, vUv.y));
+          float a = texture2D(uMap, uv).a;
+          vec2 off = vec2(2.0, -2.0) / uAtlasSize;
+          float aSh = texture2D(uMap, uv - off).a;
+          float core = smoothstep(0.28, 0.55, a);
+          float sh = smoothstep(0.18, 0.48, aSh) * (1.0 - core);
+          float cov = max(core, sh * 0.92) * vis;
+          if (cov < 0.02) discard;
+          // Natural botanical leaf-green matching the surrounding lotus pad typography
+          vec3 col = mix(vec3(0.05, 0.14, 0.05), vec3(0.32, 0.64, 0.30), core / max(max(core, sh * 0.92), 1e-4));
+          gl_FragColor = vec4(col, cov);
+        }
+      `,
+    })
+
+    return { textGeo: tg, textMat: tm, lightGeo: lg, lightMat: lm, sigGeo, sigMat }
   }, [atlas, uniforms])
 
   return (
     <group>
       <mesh geometry={textGeo} material={textMat} frustumCulled={false} renderOrder={2} />
       <points geometry={lightGeo} material={lightMat} frustumCulled={false} renderOrder={3} />
+      {/* Crisp green "Radha Krishna" resting flat along the outer rim of the green lotus leaf pad */}
+      <mesh
+        geometry={sigGeo}
+        material={sigMat}
+        position={[5.75, 0.36, -0.55]}
+        rotation={[-Math.PI / 2, 0, Math.PI * 0.5]}
+        renderOrder={4}
+      />
     </group>
   )
 }
