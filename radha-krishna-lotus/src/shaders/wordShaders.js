@@ -103,8 +103,9 @@ const vertex = /* glsl */ `
     float rim = pow(1.0 - abs(dot(N, V)), 3.0);
     float coreAO = mix(0.68, 1.0, smoothstep(0.0, 1.6, length(target.xz)));
     vec3 base = iColor.rgb;
-    vColor = base * (0.30 + 0.78 * diff) * back * coreAO * vec3(1.0, 0.97, 0.96)
-           + vec3(1.0, 0.88, 0.58) * rim * 0.14 * (0.3 + dot(base, vec3(0.33)));
+    vColor = base * (0.34 + 0.8 * diff) * back * coreAO * vec3(1.0, 0.97, 0.96)
+           + vec3(1.0, 0.78, 0.88) * rim * 0.24 * (0.35 + dot(base, vec3(0.33)))
+           + vec3(1.0, 0.88, 0.56) * rim * 0.12;
     if (wp.y < 0.0) vVis = 0.0;
 
     gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);

@@ -4,15 +4,15 @@ A cinematic 3D typographic lotus drawn entirely with **"RADHA KRISHNA"** across 
 
 No flower mesh exists — every petal, sepal, stem strand, stamen, seed pod, and green lotus pad is formed strictly by instanced 3D text quads shaped into a texture atlas.
 
-## Sequence (~35 seconds)
+## Sequence (~40 seconds)
 
 | Time | What happens |
 |---|---|
 | `0–11s` | A tight pointed closed lotus bud rises upward on a lush double-layered green stem while the single dense green lotus pad unfurls on the water |
 | `9.5–20s` | Outer sepals peel back and 4 concentric pink lotus petal tiers unfold (cream-blush base → vivid magenta-pink tips) revealing the sunny-yellow seed pod and golden-orange stamens |
-| `19.5–26s` | The full large lotus gently settles down onto the dark pond mirror as a softly blurred, rippling **Radha Krishna** reflection slowly emerges inside the water |
-| `26–32s` | Macro close-up glide across the petals with per-glyph drop shadows so English, Hindi, and other scripts stay crisp and legible |
-| `32–35s` | Smooth pullback revealing the settled lotus, lush green leaf pad, and water reflection, then hands over to free mouse/touch orbit |
+| `19.5–25.5s` | The full large lotus gently settles down onto the dark pond mirror |
+| `25.5–30.5s` | Macro close-up glide across the petals with per-glyph drop shadows so English, Hindi, and other scripts stay crisp and legible |
+| `25.5–40s` | Thousands of closed 3D teardrop lotus buds emerge outward across the water surface as the camera pulls back overhead, revealing the **Radha Krishna** painting formed out of living lotus buds |
 
 ## Run Locally
 
@@ -23,7 +23,7 @@ npm run build:single     # export one self-contained HTML file in dist-single/
 ```
 
 - Press **`R`** anytime to replay from the start.
-- Dev helpers: `?seek=9&pause` (bud & stem), `?seek=30&pause` (word close-up), `?seek=34.5&pause` (final water reveal), and `&view=radius,azimuth,elevation,targetY` for custom camera angles.
+- Dev helpers: `?seek=9&pause` (bud & stem), `?seek=28&pause` (word close-up), `?seek=39&pause` (aerial lotus-bud mosaic reveal), and `&view=radius,azimuth,elevation,targetY` for custom camera angles.
 
 ## Credits
 

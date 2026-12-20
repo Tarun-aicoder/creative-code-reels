@@ -29,7 +29,7 @@ export default function CameraController({ cam, uniforms, free }) {
     tmp.x *= sXZ
     tmp.z *= sXZ
     tmp.y = tmp.y * sY + 0.25 + 0.45 * uniforms.uBudScale.value
-    const fixed = new THREE.Vector3(0, cam.ty, 0)
+    const fixed = new THREE.Vector3(cam.tx || 0, cam.ty, cam.tz || 0)
     target.current.copy(fixed).lerp(tmp, cam.follow)
     const aspect = size.width / size.height
     const r = cam.radius / Math.min(1, aspect * 0.95)
@@ -58,7 +58,7 @@ export default function CameraController({ cam, uniforms, free }) {
       autoRotate={free}
       autoRotateSpeed={0.35}
       minDistance={2.5}
-      maxDistance={30}
+      maxDistance={55}
       maxPolarAngle={Math.PI / 2 - 0.04}
       enablePan={false}
     />

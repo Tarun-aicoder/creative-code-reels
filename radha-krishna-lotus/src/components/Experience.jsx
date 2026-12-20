@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import TypographyFlower from './TypographyFlower'
+import LotusBudMosaic from './LotusBudMosaic'
+import PondFrame from './PondFrame'
 import ReflectiveFloor from './ReflectiveFloor'
 import ParticleSystem from './ParticleSystem'
 import CameraController from './CameraController'
@@ -25,7 +27,7 @@ export default function Experience({ atlas, flower, playId }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 }, uGrow: { value: 0 }, uAssemble: { value: 0 }, uBudScale: { value: 0.16 },
-      uBloom: { value: 0 }, uLeaf: { value: 0 }, uLeafOpen: { value: 0 }, uSettle: { value: 0 }, uSway: { value: 0 }, uDust: { value: 0 },
+      uBloom: { value: 0 }, uLeaf: { value: 0 }, uLeafOpen: { value: 0 }, uSettle: { value: 0 }, uBudField: { value: 0 }, uSway: { value: 0 }, uDust: { value: 0 },
       uB0: { value: STEM.P0 }, uB1: { value: STEM.P1 }, uB2: { value: STEM.P2 }, uB3: { value: STEM.P3 },
       uHeadBase: { value: flower.headBase },
     }),
@@ -56,11 +58,13 @@ export default function Experience({ atlas, flower, playId }) {
       <fogExp2 attach="fog" args={['#050a0e', 0.028]} />
       <Lighting />
       <TypographyFlower atlas={atlas} flower={flower} uniforms={uniforms} />
+      <LotusBudMosaic uniforms={uniforms} />
+      <PondFrame atlas={atlas} uniforms={uniforms} />
       <ParticleSystem uniforms={uniforms} />
-      <ReflectiveFloor uniforms={uniforms} />
+      <ReflectiveFloor />
       <CameraController cam={cam} uniforms={uniforms} free={free} />
       <EffectComposer multisampling={4}>
-        <Bloom mipmapBlur luminanceThreshold={0.94} luminanceSmoothing={0.22} intensity={0.2} radius={0.45} />
+        <Bloom mipmapBlur luminanceThreshold={0.82} luminanceSmoothing={0.25} intensity={0.34} radius={0.55} />
         <Vignette eskil={false} offset={0.3} darkness={0.6} />
       </EffectComposer>
     </>

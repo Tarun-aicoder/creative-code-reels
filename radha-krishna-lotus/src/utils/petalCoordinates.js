@@ -364,10 +364,10 @@ export function buildFlower(entries, { seed = 108, density = 1 } = {}) {
         lift: -0.06,
         seed: rnd() * 6,
         shape: sepalShape,
-        phi: [34, 94 + rnd() * 4],
-        bend: [-68, 8],
-        wrap: [0.95, 0.2],
-        cup: [0.9, 0.34],
+        phi: [42, 94 + rnd() * 4],
+        bend: [-96, 8],
+        wrap: [1.14, 0.2],
+        cup: [1.0, 0.34],
         roll: [0, 0.06],
       },
       COMP.SEPAL,
@@ -379,13 +379,13 @@ export function buildFlower(entries, { seed = 108, density = 1 } = {}) {
   }
 
   /* ------------------------------------------------ open concentric pink lotus tiers ---- */
-  // Closed pose = tight pointed teardrop lotus bud cradling the stem collar.
+  // Closed pose = tight pointed teardrop lotus bud with tips kissing at the apex.
   // Open pose = wide luminous cream->magenta bowl revealing the golden center!
   const tiers = [
-    { count: 9, k: 1.0,  r0: 0.56, L: 2.48, W: 1.02, lift: -0.02, phi: [36, 82], bend: [-74, 10], wrap: [0.95, 0.22], cup: [0.95, 0.44], roll: [0, 0.1],  offset: 0.0 },
-    { count: 9, k: 0.72, r0: 0.50, L: 2.18, W: 0.92, lift: 0.02,  phi: [32, 64], bend: [-68, 6],  wrap: [0.98, 0.32], cup: [0.98, 0.54], roll: [0, 0.05], offset: 0.5 },
-    { count: 8, k: 0.44, r0: 0.44, L: 1.88, W: 0.80, lift: 0.05,  phi: [28, 48], bend: [-62, 2],  wrap: [1.0,  0.46], cup: [1.0,  0.62], roll: [0, 0.02], offset: 0.25 },
-    { count: 7, k: 0.18, r0: 0.38, L: 1.54, W: 0.68, lift: 0.08,  phi: [24, 34], bend: [-56, -2], wrap: [1.0,  0.6],  cup: [1.0,  0.7],  roll: [0, 0],    offset: 0.75 },
+    { count: 9, k: 1.0,  r0: 0.56, L: 2.48, W: 1.02, lift: -0.02, phi: [46, 82], bend: [-102, 10], wrap: [1.18, 0.22], cup: [1.05, 0.44], roll: [0, 0.1],  offset: 0.0 },
+    { count: 9, k: 0.72, r0: 0.50, L: 2.18, W: 0.92, lift: 0.02,  phi: [42, 64], bend: [-96, 6],   wrap: [1.18, 0.32], cup: [1.08, 0.54], roll: [0, 0.05], offset: 0.5 },
+    { count: 8, k: 0.44, r0: 0.44, L: 1.88, W: 0.80, lift: 0.05,  phi: [38, 48], bend: [-90, 2],   wrap: [1.2,  0.46], cup: [1.1,  0.62], roll: [0, 0.02], offset: 0.25 },
+    { count: 7, k: 0.18, r0: 0.38, L: 1.54, W: 0.68, lift: 0.08,  phi: [34, 34], bend: [-84, -2],  wrap: [1.22, 0.6],  cup: [1.12, 0.7],  roll: [0, 0],    offset: 0.75 },
   ]
 
   tiers.forEach((tier) => {
